@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-649-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6492",
+  "ontologySha256": "08de1fe49981db438c14570af1f913d8b0a84f85b36551e96d090677f18a4448",
+  "ontologyMetadataSha256": "a675e6d1e5f2eb1bf8de386314d53f373ca09e8350cfb5b4038a1d6f53d45e56",
+  "sdkTreeSha256": "e767a76f7e289c236c60de0f479f956b9947bda6c9542861ae3b98b22cc71359",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2066d84028143195ceb51de99b801c0b15ca27a4418e1f310116ff9a7162e5c3"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9af21538e93e179ae2fc069ed4ba08bb6d3138775afb6619da667fd00906047d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e9af02a13237b78dcf7cef0a385c6ec0bd2821ae59237f6991013822e43fa6ca"
+    },
+    {
+      "path": "sdk/ontology/actions/executeDisbursement.ts",
+      "sha256": "0f689c87845c93d0ff5e299cc7cfbe785a66fd075a572d5d3764599fccb17ea1"
+    },
+    {
+      "path": "sdk/ontology/actions/issueUnderwritingDecision.ts",
+      "sha256": "af4b815c73146fad9b319ea1f9c0b00815c9bdf618b8610ce5673a1c7a1a2a1e"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditEntry.ts",
+      "sha256": "030d807c73c954134823687f7d9cf58c2bc9481e378822aafee31f77e34b85cc"
+    },
+    {
+      "path": "sdk/ontology/actions/runCreditScreening.ts",
+      "sha256": "4ba61830292e18be165880b22d91da825f927c63b38669ae76f16733d9954409"
+    },
+    {
+      "path": "sdk/ontology/actions/submitLoanApplication.ts",
+      "sha256": "9bf0de6897cca497c49ac0e8d329b0639e88517d50e5a5ce3a4f2e0ab2c3dee3"
+    },
+    {
+      "path": "sdk/ontology/actions/updateGovernorPolicy.ts",
+      "sha256": "40f4a433e96953c84dcca2b74e201a64f679f2f118047ce1ca4b382449e2004a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c02c163c61d43f7e1ac9dde9cf5b466c0d538f05e40547631258e145562d5f46"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b68375787cc421515f0deaaf462f754f04c542fde7e06c6387096d9f856743c6"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "ad5cf4d23f33a6669e5fcfe1f86c89d830f66a790b4fd3e5497483352dfa712c"
+    },
+    {
+      "path": "sdk/ontology/objects/CreditAssessment.ts",
+      "sha256": "9e9fe540bc6a48ed05133fe350652253d079f6577da3fab34308c2e42e53c2db"
+    },
+    {
+      "path": "sdk/ontology/objects/DisbursementRecord.ts",
+      "sha256": "04096e1262ffeecdcb1f0c02c4b62a8c2b2fe923a273d30cd732d4bac118404b"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorPolicy.ts",
+      "sha256": "e9bfb2003cef366f3240fdc309783b318f19bd41ac3faebd9e41493652afda5a"
+    },
+    {
+      "path": "sdk/ontology/objects/LoanApplication.ts",
+      "sha256": "c8c83cf08d0e5a61024f6204f406cd0101dd351ec6784d976834650a8b8c25be"
+    },
+    {
+      "path": "sdk/ontology/objects/UnderwritingDecision.ts",
+      "sha256": "65ad3b7d78e4bf0c685fa653b3ea629e264944d91411f3aa46d3516e31d0d268"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
