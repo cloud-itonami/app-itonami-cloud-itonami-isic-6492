@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CreditAssessment } from './CreditAssessment.js';
-import type { UnderwritingDecision } from './UnderwritingDecision.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic6492ConceptNode } from './Isic6492ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LoanApplication {
+export namespace Isic6492CrosswalkEdge {
   export type PropertyKeys =
-    | 'applicantName'
-    | 'applicationStatus'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'requestedAmount'
-    | 'requestedTermMonths'
-    | 'submissionTimestamp'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assessments: CreditAssessment.ObjectSet;
-    readonly decisions: UnderwritingDecision.ObjectSet;
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6492ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicantName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicantName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ApplicationStatus'
+     *   display name: 'ConceptNodeId'
      */
-    readonly applicationStatus: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,15 +58,15 @@ export namespace LoanApplication {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -84,21 +82,33 @@ export namespace LoanApplication {
     /**
      *   property status: active
      *
-     *   display name: 'RequestedAmount'
+     *   display name: 'MappingRelation'
      */
-    readonly requestedAmount: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedTermMonths'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requestedTermMonths: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmissionTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly submissionTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace LoanApplication {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LoanApplication, LoanApplication.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6492CrosswalkEdge, Isic6492CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LoanApplication.Props = keyof LoanApplication.Props,
-  > = $Osdk.Instance<LoanApplication, OPTIONS, K>;
+    K extends keyof Isic6492CrosswalkEdge.Props = keyof Isic6492CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6492CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LoanApplication.Props = keyof LoanApplication.Props,
+    K extends keyof Isic6492CrosswalkEdge.Props = keyof Isic6492CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LoanApplication extends $ObjectTypeDefinition {
+export interface Isic6492CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LoanApplication';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6492CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LoanApplication.ObjectSet;
-    props: LoanApplication.Props;
-    linksType: LoanApplication.Links;
-    strictProps: LoanApplication.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'LoanApplication';
-    description: 'A consumer or commercial credit application submitted through the HTTP edge intake endpoint.';
-    displayName: 'Loan Application';
+    objectSet: Isic6492CrosswalkEdge.ObjectSet;
+    props: Isic6492CrosswalkEdge.Props;
+    linksType: Isic6492CrosswalkEdge.Links;
+    strictProps: Isic6492CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6492CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6492 concepts to external registries.';
+    displayName: 'ISIC-6492 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,32 +160,30 @@ export interface LoanApplication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessments: $ObjectMetadata.Link<CreditAssessment, true>;
-      decisions: $ObjectMetadata.Link<UnderwritingDecision, true>;
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic6492ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicantName'
+       *   display name: 'CanonicalTargetId'
        */
-      applicantName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ApplicationStatus'
+       *   display name: 'ConceptNodeId'
        */
-      applicationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +193,15 @@ export interface LoanApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,21 +217,33 @@ export interface LoanApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequestedAmount'
+       *   display name: 'MappingRelation'
        */
-      requestedAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedTermMonths'
+       *   display name: 'OntologyVerificationState'
        */
-      requestedTermMonths: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmissionTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      submissionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface LoanApplication extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.LoanApplication';
+    rid: 'ri.Isic6492CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LoanApplication = {
+export const Isic6492CrosswalkEdge = {
   type: 'object',
-  apiName: 'LoanApplication',
+  apiName: 'Isic6492CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LoanApplication',
+    rid: 'ri.Isic6492CrosswalkEdge',
   },
-} satisfies LoanApplication & { internalDoNotUseMetadata: { rid: string } } as LoanApplication;
+} satisfies Isic6492CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6492CrosswalkEdge;

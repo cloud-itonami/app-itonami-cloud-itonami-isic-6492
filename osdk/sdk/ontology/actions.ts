@@ -1,6 +1,3 @@
-export { executeDisbursement } from './actions/executeDisbursement.js';
-export { issueUnderwritingDecision } from './actions/issueUnderwritingDecision.js';
-export { recordAuditEntry } from './actions/recordAuditEntry.js';
-export { runCreditScreening } from './actions/runCreditScreening.js';
-export { submitLoanApplication } from './actions/submitLoanApplication.js';
-export { updateGovernorPolicy } from './actions/updateGovernorPolicy.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
