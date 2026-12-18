@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-6492" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-649-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.creditgrantingisic6492" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic6492" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic6492" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Other Credit Granting Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 6492 (Other credit granting) covering loan-application intake, creditworthiness screening, underwriting approval, and loan disbursement lifecycle." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/credit-granting-isic-6492-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-6492 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-6492: cloud-itonami-isic-6492" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic6492ToRepositoryAnchor",
+    "fromObject": "Isic6492SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic6492ToCanonicalParent",
+    "fromObject": "Isic6492SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 15 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-6492-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "LoanApplication": "entityId",
-  "CreditAssessment": "entityId",
-  "UnderwritingDecision": "entityId",
-  "DisbursementRecord": "entityId",
-  "GovernorPolicy": "entityId",
-  "AuditLedgerEntry": "entityId"
+  "Isic6492SchemeEntry": "schemeEntryId",
+  "Isic6492ConceptNode": "conceptNodeId",
+  "Isic6492CrosswalkEdge": "crosswalkEdgeId",
+  "Isic6492Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "submit-loan-application": {
-    "objectType": "LoanApplication",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic6492SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "run-credit-screening": {
-    "objectType": "CreditAssessment",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic6492ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "issue-underwriting-decision": {
-    "objectType": "UnderwritingDecision",
-    "primaryKey": "entityId"
-  },
-  "execute-disbursement": {
-    "objectType": "DisbursementRecord",
-    "primaryKey": "entityId"
-  },
-  "record-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entityId"
-  },
-  "update-governor-policy": {
-    "objectType": "GovernorPolicy",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic6492CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
